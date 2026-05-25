@@ -40,8 +40,8 @@ pub fn run_sync_tcp_server() {
                 concurrent_clients += 1;
 
                 println!(
-                    "client connected with address: {:?}, concurrent clients {}",
-                    stream.peer_addr(),
+                    "client connected with address: {}, concurrent clients {}",
+                    stream.peer_addr().unwrap(),
                     concurrent_clients
                 );
 
@@ -63,8 +63,8 @@ pub fn run_sync_tcp_server() {
                             concurrent_clients -= 1;
 
                             println!(
-                                "client disconnected {:?}, concurrent clients {}",
-                                stream.peer_addr(),
+                                "client disconnected {}, concurrent clients {}",
+                                stream.peer_addr().unwrap(),
                                 concurrent_clients
                             );
 
@@ -74,8 +74,8 @@ pub fn run_sync_tcp_server() {
                         Err(err) => {
                             concurrent_clients -= 1;
                             println!(
-                                "client disconnected {:?}, concurrent clients {}",
-                                stream.peer_addr(),
+                                "client disconnected {}, concurrent clients {}",
+                                stream.peer_addr().unwrap(),
                                 concurrent_clients
                             );
 
